@@ -1,0 +1,22 @@
+[
+  {
+    "name": "1-cover.jpg",
+    "query": "#/",
+    "shows": "The board at rest: cream receipt paper and a red masthead rule, 55 deals from 9 stores and 22 aisles in the header, the ink-black search and filter bar with the aisle chips and discount chips, and the first six ticket cards — each with store, aisle, title, big mono price, struck usual price, percent off, a rotated verdict stamp and the UTC read time. The top card is the biggest saving on the board."
+  },
+  {
+    "name": "2-filtered.jpg",
+    "query": "#/?q=kitchen&cat=Kitchen&off=30",
+    "shows": "The same board cut three ways at once: the search field holds 'kitchen', the Kitchen aisle chip and the 30%+ discount chip are both pressed red, and the count reads 8 of 55 deals. The eight surviving cards are the kitchen rows at 30% off or more, still sorted by dollars saved; the status line above them spells out the cut."
+  },
+  {
+    "name": "3-detail.jpg",
+    "query": "#/deal/wm-airpods-pro-3",
+    "shows": "One deal as a printed receipt: Receipt No. 033 from Walmart in Audio, the AirPods Pro 3 title, the 40% off stamp, the $149.00 price strip against a struck $249.00, the four-line arithmetic (sale, usual, saved, working), the Strong verdict with its evidence sentence and the Walmart feed it was read from, and the black store button opening the product page. Below the fold the same receipt repeats Target's $150.00 as a compare strip."
+  },
+  {
+    "name": "4-phone.jpg",
+    "query": "#/",
+    "shows": "The board on a 390×844 phone, scrolled so the ink filter bar is stuck to the top of the screen: search field, store and sort pickers and the chip row all reachable, with three full ticket cards stacked in one column beneath it. Nothing overflows sideways; the card type stays large enough to read at arm's length."
+  }
+]

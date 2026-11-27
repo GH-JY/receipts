@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Receipts — Black Friday, itemised</title>
+<meta name="description" content="A hand-checked Black Friday board: real sale prices, usual prices, the discount worked out, and a link to each store.">
+<meta name="theme-color" content="#17140f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2317140f'/%3E%3Cpath d='M9 5h14v20l-3.5-2-3.5 2-3.5-2L9 25z' fill='%23f6efdd'/%3E%3Cpath d='M12 10h8M12 14h8M12 18h5' stroke='%2317140f' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body data-route="board">
+<a class="skip-link" href="#main">Skip to the deals</a>
+
+<header class="masthead">
+  <div class="wrap masthead-grid">
+    <div class="brand-block">
+      <p class="eyebrow">The Black Friday ledger · Vol. 1 · No. 055</p>
+      <a class="brand" href="#/" aria-label="Receipts — home">
+        <svg class="brand-mark" width="34" height="42" viewBox="0 0 34 42" aria-hidden="true">
+          <path d="M3 2h28v36l-7-4-7 4-7-4-7 4z" fill="none" stroke="currentColor" stroke-width="2.4"/>
+          <path d="M10 12h14M10 18h14M10 24h9" stroke="currentColor" stroke-width="2.4"/>
+        </svg>
+        <span class="brand-word">RECEIPTS<span class="brand-dot">.</span></span>
+      </a>
+      <p class="tagline">Every price read once, checked twice, and printed with the working out.</p>
+    </div>
+    <aside class="issue" aria-label="Issue details">
+      <p class="issue-date">Black Friday<br><strong>27 November 2026</strong></p>
+      <dl class="issue-stats">
+        <div><dt>Deals</dt><dd id="stat-deals">55</dd></div>
+        <div><dt>Stores</dt><dd id="stat-stores">9</dd></div>
+        <div><dt>Aisles</dt><dd id="stat-cats">22</dd></div>
+      </dl>
+      <p class="issue-read">Prices read 09:33–09:37 UTC</p>
+    </aside>
+  </div>
+</header>
+
+<div class="bar" id="bar">
+  <div class="wrap">
+    <div class="bar-top">
+      <form class="search" id="search-form" role="search" aria-label="Search the board">
+        <svg class="search-icon" width="19" height="19" viewBox="0 0 20 20" aria-hidden="true">
+          <circle cx="8.5" cy="8.5" r="5.8" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <label class="sr-only" for="q">Search a product or store</label>
+        <input id="q" type="search" name="q" placeholder="Search a product or store" autocomplete="off" spellcheck="false">
+        <kbd class="key-hint" aria-hidden="true">/</kbd>
+      </form>
+      <div class="pickers">
+        <label class="picker">
+          <span class="picker-label">Store</span>
+          <select id="store">
+            <option value="All">All stores</option>
+          </select>
+        </label>
+        <label class="picker">
+          <span class="picker-label">Sort</span>
+          <select id="sort"></select>
+        </label>
+      </div>
+    </div>
+    <div class="bar-filters">
+      <div class="chip-scroll" id="cat-chips" role="group" aria-label="Filter by category"></div>
+      <div class="off-chips">
+        <div class="chip-scroll" id="off-chips" role="group" aria-label="Filter by discount"></div>
+        <button class="clear" id="clear" type="button" hidden>Clear</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main id="main" class="wrap" tabindex="-1">
+  <div id="view"></div>
+</main>
+
+<footer class="foot" id="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-col foot-about">
+      <p class="foot-brand">RECEIPTS<span class="brand-dot">.</span></p>
+      <p class="foot-lede">A Black Friday board cut from public deal feeds and store pages: one price, one usual price, the discount worked out, and the receipt to prove it.</p>
+      <p class="foot-small">No accounts, no tracking, no requests to anyone but this page's own files.</p>
+    </div>
+    <div class="foot-col">
+      <h2 class="foot-title">How verdicts work</h2>
+      <dl class="verdict-key">
+        <div><dt>New low</dt><dd>The source calls it an all-time low.</dd></div>
+        <div><dt>Strong</dt><dd>40% off or more.</dd></div>
+        <div><dt>Solid</dt><dd>20–39% off.</dd></div>
+        <div><dt>Routine</dt><dd>10–19% off.</dd></div>
+        <div><dt>Thin</dt><dd>Under 10% off.</dd></div>
+      </dl>
+      <p class="foot-small">No New low today: no source made that claim for the rows above.</p>
+    </div>
+    <div class="foot-col">
+      <h2 class="foot-title">Method &amp; sources</h2>
+      <p class="foot-small">Discounts are (1 − sale ÷ usual) × 100, rounded. “Best deal” sorts by dollars saved, “Biggest discount” by percent off. Times are UTC. Where a feed gave no direct product URL, the row says “store search” and opens a search for the exact model.</p>
+      <ul class="source-list" id="source-list"></ul>
+      <p class="foot-small">Store links were checked with a desktop browser request on 27 November 2026. Prices move; the store has the last word.</p>
+    </div>
+  </div>
+  <div class="wrap colophon">
+    <p>Set in Georgia and the system monospace. Every mark, rule and perforation is CSS or inline SVG.</p>
+    <p>Receipts · an independent deal ledger · 2026</p>
+  </div>
+</footer>
+
+<div id="live" class="sr-only" role="status" aria-live="polite"></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

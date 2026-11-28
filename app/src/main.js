@@ -70,6 +70,11 @@ function buildFurniture() {
     .join('');
 }
 
+/** Keep the pressed chip in view when the row is wider than its scroll box. */
+function scrollChipIntoView(chip) {
+  chip.scrollIntoView({ block: "nearest", inline: "center" });
+}
+
 function syncBar() {
   if (els.q.value !== state.q) els.q.value = state.q;
   els.store.value = state.store;
@@ -78,9 +83,12 @@ function syncBar() {
     const on = chip.dataset.cat === state.cat
       || (chip.dataset.cat === ALL && state.cat === ALL);
     chip.setAttribute('aria-pressed', String(on));
+    if (on) scrollChipIntoView(chip);
   });
   els.offChips.querySelectorAll('[data-off]').forEach((chip) => {
-    chip.setAttribute('aria-pressed', String(chip.dataset.off === state.off));
+    const on = chip.dataset.off === state.off;
+    chip.setAttribute("aria-pressed", String(on));
+    if (on) scrollChipIntoView(chip);
   });
   els.clear.hidden = activeFilters(state) === 0;
 }

@@ -14,25 +14,27 @@ const HEAD = `
 
 function card(deal) {
   return `
-  <a class="card" href="#/deal/${esc(deal.id)}">
-    <div class="card-top">
-      <span class="store">${esc(deal.store)}</span>
-      <span class="cat">${esc(deal.category)}</span>
-    </div>
-    <h2 class="card-title">${esc(deal.title)}</h2>
-    <p class="card-price">
-      <span class="now">${money(deal.price)}</span>
-      <span class="was">was <s>${money(deal.was)}</s></span>
-      <span class="off">${percent(deal)} off</span>
-    </p>
+  <article class="card">
+    <a class="card-main" href="#/deal/${esc(deal.id)}">
+      <div class="card-top">
+        <span class="store">${esc(deal.store)}</span>
+        <span class="cat">${esc(deal.category)}</span>
+      </div>
+      <h2 class="card-title">${esc(deal.title)}</h2>
+      <p class="card-price">
+        <span class="now">${money(deal.price)}</span>
+        <span class="was">was <s>${money(deal.was)}</s></span>
+        <span class="off">${percent(deal)} off</span>
+      </p>
+    </a>
     <div class="card-foot">
       <span class="stamp stamp-${stampClass(deal.verdict)}">${esc(deal.verdict)}</span>
       <span class="saved">save ${saved(deal)}</span>
+      <a class="card-store" href="${esc(deal.url)}" target="_blank" rel="noopener noreferrer">at ${esc(deal.store)}<span class="arw" aria-hidden="true">↗</span></a>
       <span class="card-time">${clockUTC(deal.checked)}</span>
     </div>
-  </a>`;
+  </article>`;
 }
-
 function statusLine(state, total, shown) {
   const bits = [];
   if (state.q) bits.push(`matching “${esc(state.q)}”`);
